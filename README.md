@@ -187,14 +187,26 @@ full transcript in [`docs/EVIDENCE-FORK.md`](docs/EVIDENCE-FORK.md).
 - Signal check (`--once`): HOLD, MA5 75.17 vs MA20 76.90 (downtrend, no cross)
   — the agent correctly refused to buy into a downtrend.
 
-**Why a fork, not the live testnet?** The official faucet
-(`faucet.hsk.xyz`) is a browser flow gated by reCAPTCHA — it cannot be
-claimed from a script. The fork test runs the exact same code paths
-against a byte-for-byte copy of live testnet state (real pool, real
-router, real tokens). The only remaining step for a live-testnet run is
-claiming 0.1 HSK from the faucet for the agent wallet
-`0xF068fBC91416AE176FAA50c5d0d90F0Aaa19341F`, then `npm run deploy`
-+ `npm run fund` + `npm run demo` — no code changes needed.
+**Live testnet run (2026-11-29, after the faucet claim):** the fork was only
+a rehearsal — the same commands then ran against the real HSK Chain
+testnet, funded by a 0.1 HSK faucet claim
+(faucet tx `0x637d48300ef35e12ab67d05f7e046a8fdec9d1ee3268f449d46dc8d9e11ba519`).
+
+- Vault deployed: `0x499F67Cf9d33312fbf4A1748Aec76bA21f50Effd`
+  (deploy tx `0x47e406e072ac3368cc3100bab5f70bfe9fbed18b31a4b72050f15d85b951e1af`;
+  same address as the fork vault — same deployer + same nonce = same
+  CREATE address)
+- Wrap 0.05 HSK → WHSK: `0xf2164a4fd5e2442010dc08d5a167f80120e479f194e3369cc1eb389194340679`
+- Swap 0.02 WHSK → 1.4949 USDT: `0x201d7df619d03d9fcca0251815c2ff557cb33640c245b4702ba4e577b9ffe96f`
+- Deposits to vault: WHSK `0x4a743da3aa0d7d308d2a3b618e892152399cd4d6035ca6ecf0702f95312eaa1e`,
+  USDT `0x8205323e2b1cf324fc873117da727e39ef663198440d440377937d86f2fbe92d`
+- Agent BUY via vault 0.07 USDT → 0.0010 WHSK:
+  `0xa4d8da91adfce146912df3416c098bbba4cb583fea259e76c3cca2ae74ddb54e`
+
+**Demo video:** [`demo.mp4`](demo.mp4) (70 s, terminal recording of the
+live deploy → fund → trade above)
+— also at https://muse.ai/files/1453565234501650/4436660673251427/hn49t656x292z7ttqdqxepw1/argus-trader-demo.mp4
+(link expires 2026-12-01; the copy in this repo is permanent).
 
 ## Security notes
 
